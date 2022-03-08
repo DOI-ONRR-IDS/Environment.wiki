@@ -18,7 +18,7 @@ Resources.data.gov is an online repository of policies, tools, case studies, and
 
 * [Open Licenses](https://resources.data.gov/open-licenses/)
 
-## [USA.gov](https://www.usa.gov/)
+# [USA.gov](https://www.usa.gov/)
 USAGov's mission is to make it easier for everyone to find and understand the government services and information they need.
 
 * [U.S. Government Works](https://www.usa.gov/government-works)
