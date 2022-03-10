@@ -51,7 +51,7 @@ Web Deploy is an extension for IIS that allows for managed deployment of website
     1. Click `OK`
     1. Type "IMSG MRM ITC DEV USERS" into the textarea
     1. Click `Check Names` and ensure the that name becomes underlined
-    1. Click `OK
+    1. Click `OK`
     1. Repeat these steps for the "IMSG MRM ITC DEV USERS NE" group
 
 # .NET 5
