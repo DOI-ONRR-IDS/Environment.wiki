@@ -67,6 +67,7 @@ Web Deploy is an extension for IIS that allows for managed deployment of website
 
 1. Start a `cmd` session as Administrator
 1. Enter `dism /online /enable-feature /featurename:IIS-ApplicationInit`
+    * You should see a progress bar as the feature is installed. If not, you may need to press `CTRL+C`
 1. Enter `cd inetsrv`
 1. Enter `appcmd list config /section:globalModules | findstr warmup.dll`
 1. You should see output like `<add name="ApplicationInitializationModule" ...`
