@@ -62,3 +62,21 @@ Web Deploy is an extension for IIS that allows for managed deployment of website
 1. Close the `Add or remove programs` window
 1. Navigate to "https://dotnet.microsoft.com/en-us/download/dotnet/5.0" or search for ".net 5 sdk"
 1. Install the "Hosting Bundle" under "ASP.NET Core Runtime 5.x.x"
+
+# App Pool
+
+1. Open the `Internet Information Services (IIS) Manager`
+1. Expand the server entry under the `Connections` pane on the left of the window
+1. Click the `Application Pools` entry
+1. For each site that is using this development stack:
+    1. Right-click the app pool for the site
+    1. Click `Advanced Settings
+    1. Click the value cell for the row titled `Identity`
+    1. Click the `...` button to the right of the cell
+    1. Select `Built-in account`
+    1. Select "LocalSystem"
+1. Click the server entry under the `Connections` pane
+1. Double-click the `Authentication` entry
+1. Right-click the `Anonymous Authentication` entry
+1. Click `Edit...`
+1. Select `Application pool identity`
