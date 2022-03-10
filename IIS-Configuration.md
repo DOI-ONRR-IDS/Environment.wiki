@@ -54,3 +54,11 @@ Web Deploy is an extension for IIS that allows for managed deployment of website
     1. Click `OK
     1. Repeat these steps for the "IMSG MRM ITC DEV USERS NE" group
 
+# .NET 5
+
+1. Open the `Add or remove programs` window
+1. Search for ".NET"
+1. If there are entries for the .NET 5 runtime, you can skip the rest of these steps
+1. Close the `Add or remove programs` window
+1. Navigate to "https://dotnet.microsoft.com/en-us/download/dotnet/5.0" or search for ".net 5 sdk"
+1. Install the "Hosting Bundle" under "ASP.NET Core Runtime 5.x.x"
