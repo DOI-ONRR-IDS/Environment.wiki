@@ -70,7 +70,7 @@ Web Deploy is an extension for IIS that allows for managed deployment of website
 1. Click the `Application Pools` entry
 1. For each site that is using this development stack:
     1. Right-click the app pool for the site
-    1. Click `Advanced Settings
+    1. Click `Advanced Settings`
     1. Click the value cell for the row titled `Identity`
     1. Click the `...` button to the right of the cell
     1. Select `Built-in account`
