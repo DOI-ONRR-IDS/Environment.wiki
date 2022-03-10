@@ -63,6 +63,14 @@ Web Deploy is an extension for IIS that allows for managed deployment of website
 1. Navigate to "https://dotnet.microsoft.com/en-us/download/dotnet/5.0" or search for ".net 5 sdk"
 1. Install the "Hosting Bundle" under "ASP.NET Core Runtime 5.x.x"
 
+# Application Initialization Module
+
+1. Start a `cmd` session as Administrator
+1. Enter `dism /online /enable-feature /featurename:IIS-ApplicationInit`
+1. Enter `cd inetsrv`
+1. Enter `appcmd list config /section:globalModules | findstr warmup.dll`
+1. You should see output like `<add name="ApplicationInitializationModule" ...`
+
 # App Pool
 
 1. Open the `Internet Information Services (IIS) Manager`
@@ -76,12 +84,17 @@ Web Deploy is an extension for IIS that allows for managed deployment of website
     1. Select `Built-in account`
     1. Select "LocalSystem"
     1. Click `OK`
+    1. For `(General) > .NET CLR Version`, select "No Managed Code"
     1. For `(General) > Start Mode`, select "AlwaysRunning"
     1. For `Process Model > Idle Time-out (minutes)`, select "0"
     1. For `Recycling > Regular Time Interval (minutes)`, select "0"
+    1. For `Recycling > Disable Overlapping Recycle`, select "False"
     1. Click the value cell for the row titled `Specific Times`
     1. Click the `...` button to the right of the cell
-    1. Ensure that there are no entries. If there are any, click `Remove` for them all
+    1. Ensure that there is one entry for a low-traffic time. "01:00:00" is generally a good default
+        1. If there is not already an entry, click `Add`
+        1. Click the value cell under the `TimeSpan` row to the right
+        1. Enter "01:00:00"
     1. Click `OK`
     1. Click `OK`
 1. Click the server entry under the `Connections` pane
