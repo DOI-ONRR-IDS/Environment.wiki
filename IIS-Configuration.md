@@ -75,6 +75,15 @@ Web Deploy is an extension for IIS that allows for managed deployment of website
     1. Click the `...` button to the right of the cell
     1. Select `Built-in account`
     1. Select "LocalSystem"
+    1. Click `OK`
+    1. For `(General) > Start Mode`, select "AlwaysRunning"
+    1. For `Process Model > Idle Time-out (minutes)`, select "0"
+    1. For `Recycling > Regular Time Interval (minutes)`, select "0"
+    1. Click the value cell for the row titled `Specific Times`
+    1. Click the `...` button to the right of the cell
+    1. Ensure that there are no entries. If there are any, click `Remove` for them all
+    1. Click `OK`
+    1. Click `OK`
 1. Click the server entry under the `Connections` pane
 1. Double-click the `Authentication` entry
 1. Right-click the `Anonymous Authentication` entry
