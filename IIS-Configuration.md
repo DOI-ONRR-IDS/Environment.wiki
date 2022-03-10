@@ -70,6 +70,7 @@ Web Deploy is an extension for IIS that allows for managed deployment of website
 1. Enter `cd inetsrv`
 1. Enter `appcmd list config /section:globalModules | findstr warmup.dll`
 1. You should see output like `<add name="ApplicationInitializationModule" ...`
+1. Close the `cmd` window
 
 # App Pool
 
@@ -102,3 +103,16 @@ Web Deploy is an extension for IIS that allows for managed deployment of website
 1. Right-click the `Anonymous Authentication` entry
 1. Click `Edit...`
 1. Select `Application pool identity`
+1. Click `OK`
+
+# Site
+
+For each site that is running under this stack:
+
+1. Open the `Internet Information Services (IIS) Manager`
+1. Expand the server under the `Connections` pane on the left of the window
+1. Expand the `Sites` under the `Connections` pane on the left of the window
+1. Click on the site in question.
+1. Click on `Advanced Settings...` under the `Manager Website` pane on the right of the window
+1. For `(General) > Preload Enabled`, select "True"
+1. Click `OK`
