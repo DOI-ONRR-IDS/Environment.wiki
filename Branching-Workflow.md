@@ -28,12 +28,15 @@ This highlights why all new work should be performed in feature branches. Ideall
 After merging, the bugfix branch may be deleted.
 
 # Pull Requests
-Ideally, changes should not be pushed directly into one of the permanent branches. The preferred workflow is for changes on a child branch to be included in a pull request (PR). This PR workflow has multiple benefits:
+Ideally, changes should not be pushed directly into one of the permanent branches. The preferred workflow is for changes on a child branch to be included in a pull request (PR).
+
+## Benefits
 * Automations (testing, scanning, code linting, reporting, etc) are guaranteed to be performed on the changes before being merged in
 * Code can be reviewed by other team members with specific feedback directly in the diffs
 * PRs can easily be sent back to draft status or cancelled without requiring the repository to be rolled back
 * Other team members can easily checkout the branch from which a PR was made for testing without interfering with other PRs or changes that may be pending/done on the `dev` branch already
 
+## Restrictions
 The following recommendations should be observed before a PR is merged:
 * All tests should be passing
 * 3rd party automations shouldn't be reporting an error state
