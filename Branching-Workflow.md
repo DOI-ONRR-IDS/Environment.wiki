@@ -16,5 +16,14 @@ Feature branches should be created from the `dev` branch. While working, you may
 
 After merging, the feature branch may be deleted.
 
+## Bugfix Branches
+Bugfix branches are similar to feature branches. They are meant to address bugs and problems, rather than enhancements. Just as with feature branches, bugfix branches should only focus on a single bug or cluster of tightly related bugs (usually, a single work ticket). New features should never be included in a bugfix branch.
+
+They should be named in the format `bugfix-x_y_z`, where "x_y_z" is a lower-snake-case bug name or ticket number. eg: `bugfix-table_sorting`, `bugfix-ids_1234`.
+
+Ideally, bugfix branches will be created from the `dev` branch as normal. However, there may be new changes in the `dev` branch that aren't present in whichever environment the bug is occurring. If the problem is occurring in the `staging` or `master` branch and the fix is needed before the outstanding `dev` branch work can be completed, you'll need to create the bugfix branch from the latest commit in the `dev` branch that was merged into the target environment. Doing so will allow you to fix the bug and PR the changes up the branch hierarchy without including the unfinished `dev` branch work.
+
+After merging, the bugfix branch may be deleted.
+
 # Pull Requests 
 
