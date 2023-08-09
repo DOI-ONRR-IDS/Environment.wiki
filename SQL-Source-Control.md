@@ -29,7 +29,7 @@ SQL Source Control cannot create the database you want to link it to. The databa
 How you create the local database isn't overly important. ***However, SQL Source Control does care that you have the same Files and Filegroups on your local copy as are in the git-managed configuration!*** To make this easier, here are some recommended methods:
 
 ### Create the database manually
-This method is easier if you only need to create a single database.
+This method is easier if you only need to create a single database. One downside is that you'll need to use SQL Data Compare to put data in the new tables after linking the database to git.
 
 1. Open SSMS
 1. Connect to both `localhost` and `onrr-sql-dev`
@@ -50,7 +50,7 @@ This method is easier if you only need to create a single database.
 NB: If you make a mistake during this method, it's usually easiest to delete the database and start over. SQL is finicky about trying to rename Files and Filegroups, sometimes. Be sure to check the "Close existing connections" checkbox in the "Delete Database" window.
 
 ### Backup & restore
-This method is easier if you need to create many databases at once.
+This method is easier if you need to create many databases at once. One benefit is that you'll get both schema and data for the database with this, meaning that you shouldn't need to do anything else after linking the database to git.
 
 #### Create a local share
 If you already have a shared folder from your local machine, feel free to skip this step.
