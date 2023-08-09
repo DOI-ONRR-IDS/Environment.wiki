@@ -9,11 +9,86 @@ Before starting:
 # Connecting to an existing repository
 If a database is already managed by a remote git repository, follow these steps to connect your local copy to it.
 
+## 1. Locating the repository
+1. Open the remote repository in your browser
+    - Open https://github.com/DOI-ONRR-IDS to browse the available repositories.
+    - The repository you want should be named "{application_name}_Database"
+
+## 2. Cloning the repository
 1. Open your terminal / powershell / git bash
 1. Move the terminal to your databases folder
     - `cd c:/databases` or `cd ~/source/databases`
 1. Clone the remote repository
-    - `git clone https://github.com/DOI-ONRR-IDS/
+    - `git clone https://github.com/DOI-ONRR-IDS/{repository_name}.git`
+    - This will make a new folder with the same name as the repository.
+    - You may receive a message about needing to log into github, first. Choose the "Log in with browser" option, sign into github, and authorize the request.
+
+## 3. Creating the local database
+SQL Source Control cannot create the database you want to link it to. The database already needs to exist on your local SQL Server before it can be linked and managed. If you already have the local database created (with the correct Files and Filegroups. See below), skip to step 4.
+
+How you create the local database isn't overly important. ***However, SQL Source Control does care that you have the same Files and Filegroups on your local copy as are in the git-managed configuration!*** To make this easier, here are some recommended methods:
+
+### Create the database manually
+This method is easier if you only need to create a single database.
+
+1. Open SSMS
+1. Connect to both `localhost` and `onrr-sql-dev`
+1. Locate the database in question in the onrr-sql-dev connection
+    1. Right click the database
+    1. Click "Properties"
+    1. Move the properties window to the side so you don't lose it
+1. Right click the "Databases" folder under the localhost server
+1. Click "New Database"
+1. With both the properties window and the new database window open beside each other:
+    1. "Database name" = The same database name as in the properties window
+    1. Click the "Filegroups" page in both windows
+    1. Use the "Add Filegroup" buttons in the new database window to add any "Rows" or "FILESTREAM" Filegroups that are in the properties window
+    1. Click the "Files" page in the properties window and the "General" page in the the new database window
+    1. Use the "Add" button in the new database window to add all of the Files from the properties window. Make sure to match the "File Type" dropdowns
+    1. Click "OK" in both windows
+
+NB: If you make a mistake during this method, it's usually easiest to delete the database and start over. SQL is finicky about trying to rename Files and Filegroups, sometimes. Be sure to check the "Close existing connections" checkbox in the "Delete Database" window.
+
+### Backup & restore
+This method is easier if you need to create many databases at once.
+
+#### Create a local share
+If you already have a shared folder from your local machine, feel free to skip this step.
+
+1. Open File Explorer
+1. Create a folder to temporarily store our database backups
+    - A common place would be `C:/Temp` but any location will work
+1. Right click the new folder
+1. Click "Properties"
+1. Click the "Sharing" tab
+1. Click "Share..."
+1. Type "everyone" into the comobox
+1. Click "Add"
+1. Set the "Permission Level" dropdown of the "Everyone" row to "Read/Write"
+1. Click "Share"
+    - You'll likely need to enter your elevated account PIN + Username
+
+#### Backup the dev database
+1. Open SSMS
+1. Connect to `onrr-sql-dev`
+1. Right click on the database you wish to copy
+1. Hover over "Tasks"
+1. Click "Back Up..."
+    - "Backup type" = Full
+    - "Backup component" = Database
+    - "Destination" > "Back up to" = Disk
+    - Click "Remove" to clear out the destinations listbox
+    - Click "Add.."
+    - Type "\\{your machine name}\{your shared folder}" into the textbox
+        - eg. `\\IONCODEPC00000\Temp`
+        - If you do not know your machine name, check your RDP window name or look for "About your PC" in the Windows Start Menu
+    - Click "OK"
+    - Click "OK"
+
+If the backup completed successfully, you should see it in your local shared folder.
+
+#### Restore the backup
+1. 
 
 # Creating a new repository
 If a database is not yet managed by a remote git repository, follow these steps to connect your local copy to git and create the remote repository.
