@@ -79,8 +79,8 @@ If you already have a shared folder from your local machine, feel free to skip t
     - "Destination" > "Back up to" = Disk
     - Click "Remove" to clear out the destinations listbox
     - Click "Add.."
-    - Type "\\{your machine name}\{your shared folder}" into the textbox
-        - eg. `\\IONCODEPC00000\Temp`
+    - Type "\\{your machine name}\{your shared folder}\database}.bak" into the textbox
+        - eg. `\\IONCODEPC00000\Temp\eRecords.bak`
         - If you do not know your machine name, check your RDP window name or look for "About your PC" in the Windows Start Menu
     - Click "OK"
     - Click "OK"
@@ -88,7 +88,17 @@ If you already have a shared folder from your local machine, feel free to skip t
 If the backup completed successfully, you should see it in your local shared folder.
 
 #### Restore the backup
-1. 
+1. Open SSMS
+1. Connect to `localhost`
+1. Right click the "Databases" folder under the "localhost" server
+1. Click "Restore Database..."
+1. "Source" = Device
+1. Click "..." to browse for the backup file
+    1. Click "Add"
+    1. Navigate to your local shared folder and select the backup from the previous step
+    1. Click "OK"
+1. The "Destination" "Database" should automatically fill in with the same database name as what was backed up
+1. Click "OK"
 
 # Creating a new repository
 If a database is not yet managed by a remote git repository, follow these steps to connect your local copy to git and create the remote repository.
