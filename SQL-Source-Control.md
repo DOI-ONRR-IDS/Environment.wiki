@@ -24,7 +24,7 @@ If a database is already managed by a remote git repository, follow these steps 
     - You may receive a message about needing to log into github, first. Choose the "Log in with browser" option, sign into github, and authorize the request.
 
 ## 3. Creating the local database
-SQL Source Control cannot create the database you want to link it to. The database already needs to exist on your local SQL Server before it can be linked and managed. If you already have the local database created (with the correct Files and Filegroups. See below), skip to step 4.
+SQL Source Control cannot create the database you want to link it to. The database needs to already exist on your local SQL Server before it can be linked and managed. If you already have the local database created (with the correct Files and Filegroups. See below), skip to step 4.
 
 How you create the local database isn't overly important. ***However, SQL Source Control does care that you have the same Files and Filegroups on your local copy as are in the git-managed configuration!*** To make this easier, here are some recommended methods:
 
@@ -99,6 +99,21 @@ If the backup completed successfully, you should see it in your local shared fol
     1. Click "OK"
 1. The "Destination" "Database" should automatically fill in with the same database name as what was backed up
 1. Click "OK"
+
+## 4. Connecting to the remote repository
+1. Open SSMS
+1. Connect to `localhost`
+1. Click the database you wish to connect to git
+1. In the toolbar at the top of SSMS, click the "SQL Source Control" plugin
+    - If you don't see it, you may not have Red Gate Toolbelt Essentials installed
+1. Click the "Setup" tab
+1. Click "Next"
+1. Select "git"
+1. Click "Browse..." to select the folder you made in step 2.
+1. Click "Link"
+1. Once it completes, go to the "Get latest" tab
+1. Since you just cloned the repository, the "Get latest" tab should not show any outstanding changes. If it does, you can click "Apply changes" to merge the remote schema into your local schema
+    - When applying changes, you may get warnings about missing users. You can click "Acknowledge" to proceed through those warnings
 
 # Creating a new repository
 If a database is not yet managed by a remote git repository, follow these steps to connect your local copy to git and create the remote repository.
