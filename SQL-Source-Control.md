@@ -100,7 +100,7 @@ If the backup completed successfully, you should see it in your local shared fol
 1. The "Destination" "Database" should automatically fill in with the same database name as what was backed up
 1. Click "OK"
 
-## 4. Connecting to the remote repository
+## 4. Connect to the remote repository
 1. Open SSMS
 1. Connect to `localhost`
 1. Click the database you wish to connect to git
@@ -109,7 +109,7 @@ If the backup completed successfully, you should see it in your local shared fol
 1. Click the "Setup" tab
 1. Click "Next"
 1. Select "git"
-1. Click "Browse..." to select the folder you made in step 2.
+1. Click "Browse..." to select the folder you made in step 2
 1. Click "Link"
 1. Once it completes, go to the "Get latest" tab
 1. Since you just cloned the repository, the "Get latest" tab should not show any outstanding changes. If it does, you can click "Apply changes" to merge the remote schema into your local schema
@@ -129,55 +129,39 @@ This portion of the guide assumes you already have a database and its schema cre
     1. At the bottom of the form, there may be a number of checkboxes representing external integrations (such as security scans). Uncheck all of the checkboxes that you can. Some may be forcibly checked
     1. Click "Create repository"
 
+## 2. Create the local repository
+1. Open your terminal / powershell / git bash
+1. Move the terminal to your databases folder
+    - `cd c:/databases` or `cd ~/source/databases`
+1. Create the repository folder
+    - `mkdir {repository name}`
+    - eg. `mkdir eRecords_Database`
+1. Move the terminal to the new folder
+    - `cd {repository name}`
+    - eg. `cd eRecords_Database`
+1. Initialize the git repository
+    - `git init`
+1. Add the remote repository to your local configuration
+    - `git remote add origin https://github.com/DOI-ONRR-IDS/{repository name}.git`
+    - eg. `git remote add origin https://github.com/DOI-ONRR-IDS/eRecords_Database.git`
+1. Ensure the "master" branch is created
+    - `git branch -M master`
 
-
-
-open terminal/powershell/git bash
-
-cd to root repos folder
-
-mkdir app folder
-
-cd app folder
-
-git init
-
-git remote add origin https://github.com/DOI-ONRR-IDS/{app}_Database.git
-
-git branch -M master
-
-
-
-open ssms
-
-connect to your local database
-
-click database in question
-
-click sql source control
-
-select like to my source control system
-
-go to setup tab
-
-click next
-
-select git
-
-browse to the folder you just made
-
-click link
-
-got to commit tab
-
-type "initial commit" into box at the top
-
-click commit
-
-Might get some warnings about users and such. click acknowledge
-
-click ok when it's done
-
-click create upstream and push
-
-click continue through warning about committing changes from outside ssms
+## 3. Connect to the remote repository
+1. Open SSMS
+1. Connect to `localhost`
+1. Click the database you wish to connect to git
+1. In the toolbar at the top of SSMS, click the "SQL Source Control" plugin
+    - If you don't see it, you may not have Red Gate Toolbelt Essentials installed
+1. Click the "Setup" tab
+1. Click "Next"
+1. Select "git"
+1. Click "Browse..." to select the folder you made in step 2
+1. Click "Link"
+1. Once it completes, go to the "Commit" tab
+1. Type "Initial commit." into the commit message box at the top of the tab
+1. Click "Commit"
+    - When committing changes, you may get warnings about missing users. You can click "Acknowledge" to proceed through those warnings
+1. Click "OK"
+1. Click "Create upstream branch and push"
+    - You may get a warning about how outside changes will be pushed as well. Continue through the warning
