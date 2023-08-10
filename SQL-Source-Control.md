@@ -117,3 +117,67 @@ If the backup completed successfully, you should see it in your local shared fol
 
 # Creating a new repository
 If a database is not yet managed by a remote git repository, follow these steps to connect your local copy to git and create the remote repository.
+
+This portion of the guide assumes you already have a database and its schema created in your local SQL Server instance.
+
+## 1. Create the remote repository
+1. Open your browser to https://github.com/organizations/DOI-ONRR-IDS/repositories/new
+    1. "Repository name" = {database name}_Database
+        - eg. eRecords_Database, ONRR_SAT_Database
+    1. "Description" = Database schema for {application name}
+    1. Ensure that "Private" is selected
+    1. At the bottom of the form, there may be a number of checkboxes representing external integrations (such as security scans). Uncheck all of the checkboxes that you can. Some may be forcibly checked
+    1. Click "Create repository"
+
+
+
+
+open terminal/powershell/git bash
+
+cd to root repos folder
+
+mkdir app folder
+
+cd app folder
+
+git init
+
+git remote add origin https://github.com/DOI-ONRR-IDS/{app}_Database.git
+
+git branch -M master
+
+
+
+open ssms
+
+connect to your local database
+
+click database in question
+
+click sql source control
+
+select like to my source control system
+
+go to setup tab
+
+click next
+
+select git
+
+browse to the folder you just made
+
+click link
+
+got to commit tab
+
+type "initial commit" into box at the top
+
+click commit
+
+Might get some warnings about users and such. click acknowledge
+
+click ok when it's done
+
+click create upstream and push
+
+click continue through warning about committing changes from outside ssms
