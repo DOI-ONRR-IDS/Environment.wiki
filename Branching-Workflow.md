@@ -19,11 +19,9 @@ After merging, the feature branch may be deleted.
 ## Bugfix Branches
 Bugfix branches are similar to feature branches. They are meant to address bugs and problems, rather than enhancements. Just as with feature branches, bugfix branches should only focus on a single bug or cluster of tightly related bugs (usually, a single work ticket). New features should never be included in a bugfix branch.
 
-They should be named in the format `bugfix-x_y_z`, where "x_y_z" is a lower-snake-case bug name or ticket number. eg: `bugfix-table_sorting`, `bugfix-ids_1234`.
+They should be named in the format `bugfix-x_y_z`, where "x_y_z" is a lower-snake-case bug name or ticket number. eg: `bugfix-table_sorting`, `bugfix-ids-1234`.
 
-Ideally, bugfix branches will be created from the head of the `dev` branch as normal. However, there may be new changes in the `dev` branch that aren't present in whichever environment the bug is occurring. If the problem is occurring in the `staging` or `master` branch and the fix is needed before the outstanding `dev` branch work can be completed, you'll need to create the bugfix branch from the last commit in the `dev` branch that was merged into the target environment. Doing so will allow you to fix the bug and PR the changes up the branch hierarchy without including the unfinished `dev` branch work.
-
-This highlights why all new work should be performed in feature branches. Ideally, the only time that the head of the `dev` branch can't be used for a bugfix branch is immediately before the development code is merged and deployed to `staging` (UAT).
+Ideally, bugfix branches will be created from the head of the highest branch where the bug exists. For instance, if the bug is happening in production, the branch should be created from the `master` branch. This will ensure that the bugfix can be merged in with minimal conflict and then merged back down the branch hierarchy to propagate the fix to the lower environments. Failure to do this can result in blocking the deployment of the bugfix until all the other outstanding changes in the lower branches can be merged up.
 
 After merging, the bugfix branch may be deleted.
 
