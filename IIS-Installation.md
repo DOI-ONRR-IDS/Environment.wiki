@@ -75,6 +75,48 @@ IIS Modules used to be installed via the "Web Platform Installer" and many guide
     * Click "Complete" installation type
     * Click "Install"
 
+### Allow Windows Auth for Web Deploy
+1. Open the `Registry Editor`
+1. Navigate to `Computer\HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WebManagement\Server`
+1. Add a new `DWORD` named "WindowsAuthenticationEnabled"
+1. Edit the new `DWORD` and set its value to "1"
+1. Close the `Registry Editor`
+1. Open the `Services` window
+1. Restart the "Web Management Service" entry
+1. Close the `Services` window
+
+### Configure Web Deploy
+1. Open the `Internet Information Services (IIS) Manager`
+1. Click on the server entry at the top of the `Connections` pane on the left of the window
+1. Double-click the `Management Service` item
+1. Ensure that the following settings are correct (If you need to make changes, you may need to stop the management service, first):
+    * `Enable remote connections`: Checked
+    * `Identity Credentials`: Windows credentials or IIS Manager Credentials
+    * `IP address`: All Unassigned
+    * `Port`: 8172
+    * `SSL certificate`: WMSVC-SHA2
+    * `Access for unspecified clients`: Allow
+1. If the service is stopped, click `Start` under `Actions` on the right of the window
+1. Expand the server entry under the `Connections` pane
+1. Expand the `Sites` entry under the `Connections` pane
+1. For each site that needs to be deployed with Web Deploy:
+    1. Click the site under the `Connections` pane (Create the site, if it doesn't exist)
+    1. Double click the `IIS Manager Permissions` entry
+    1. Click `Add User...` under the `Actions` pane in the right of the window
+    1. Select the `Windows` type
+    1. Click `Select...`
+    1. Click the `Object Types...`
+    1. Check the `Groups` type
+    1. Click `OK`
+    1. Click `Locations...`
+    1. Select `Entire Directory\doi.net\mms.doi.net`
+    1. Click `OK`
+    1. Type "IMSG MRM ITC DEV USERS" into the textarea
+    1. Click `Check Names` and ensure the that name becomes underlined
+    1. Click `OK`
+    1. Repeat these steps for the "IMSG MRM ITC DEV USERS NE" group
+
+
 ## URL Rewrite
 * Navigate to https://www.iis.net/downloads/microsoft/web-deploy
 * Click the "English" "x64 Installer" link at the bottom of the page
