@@ -28,3 +28,33 @@ This document details the standard method of installing and configuring IIS on a
             * Check "TCP Port Sharing"
     * Click "Next"
 * Web Server Roles (IIS) tab:
+    * Click "Next"
+    * Role Services tab:
+        * Check the following boxes:
+            * Web Server
+                * Common HTTP Features
+                    * Default Documentation
+                    * HTTP Errors
+                    * Static Content
+                    * HTTP Redirection
+                * Health and Diagnostics
+                    * HTTP Logging
+                    * Request Monitor
+                    * Tracing
+                * Performance
+                    * Static Content Compression
+                    * Dynamic Content Compression
+                * Security
+                    * Request Filtering
+                    * Windows Authentication
+                * Application Development
+                    * .NET Extensibility 4.7
+                    * ASP.NET 4.7
+                    * ISAPI Extensions
+                    * ISAPI Filters
+                    * WebSocket Protocol
+            * Management Tools
+                *  IIS Management Console
+                *  IIS Management Scripts and Tools
+                *  Management Services
+        * Click "Next"
