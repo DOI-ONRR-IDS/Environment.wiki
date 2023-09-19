@@ -118,7 +118,7 @@ IIS Modules used to be installed via the "Web Platform Installer" and many guide
 
 
 ## URL Rewrite
-* Navigate to https://www.iis.net/downloads/microsoft/web-deploy
+* Navigate to https://www.iis.net/downloads/microsoft/url-rewrite
 * Click the "English" "x64 Installer" link at the bottom of the page
 * Open the installer
     * Accept License
