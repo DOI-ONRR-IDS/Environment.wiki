@@ -135,4 +135,11 @@ IIS Modules used to be installed via the "Web Platform Installer" and many guide
 The server needs each version of the .NET runtime which our sites use. Most of the ".NET Framework" sites are on ".NET Framework 4.7", which was installed during the IIS configuration above. However, the ".NET Modern" sites will need extra runtimes installed.
 
 Here are the current runtimes needed but this list may be out-of-date as sites are updated:
-* [.NET 5.0.17](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-aspnetcore-5.0.17-windows-hosting-bundle-installer)
+* [.NET 7.0](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-aspnetcore-7.0.11-windows-hosting-bundle-installer)
+
+# Configure IIS
+* Open IIS Configuration Manager
+* Click on the local server in the list on the left
+* Click on Authentication box
+* Click the "Windows Authentication" entry
+* Click "Enable" on the right
